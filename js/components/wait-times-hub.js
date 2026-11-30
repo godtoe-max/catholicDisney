@@ -7,7 +7,7 @@ import { calculateItineraryProjections } from './wait-time-insights.js?v=2026090
 import { getCrowdForDate } from '../data/calendar-crowds-data.js?v=20260902_v2';
 import { getActiveResortId } from './resort-switcher.js?v=20260902_v2';
 
-let selectedMassId = "mary-queen-730";
+let selectedMassId = "mary-queen-800";
 let selectedParkId = 6; // Magic Kingdom default
 let selectedCrowdKey = "moderate";
 let selectedDateStr = "2026-08-01"; // Default to August 1st to demonstrate exact calendar intelligence!
@@ -31,7 +31,7 @@ export function initWaitTimesHub() {
       selectedMassId = "boniface-630";
     } else {
       selectedParkId = 6;
-      selectedMassId = "mary-queen-730";
+      selectedMassId = "mary-queen-800";
     }
     selectedRideIds = [];
     renderWaitTimesHub();

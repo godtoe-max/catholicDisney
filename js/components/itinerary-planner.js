@@ -916,7 +916,7 @@ function buildCalendarItineraryDays({ startDate, duration, adults, kids, totalPa
 
     if (isSunday) {
       events.push({
-        time: church.defaultTime.split(' ')[0] || "8:00 AM",
+        time: church.defaultTime,
         title: `${church.sundayMassTitle} at ${church.shortName}`,
         description: `Attend ${church.liturgyType} at ${church.address} (${church.distance}). ${church.specialNotes}`
       });

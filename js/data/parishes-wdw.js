@@ -10,7 +10,7 @@ export const parishesData = [
     address: "8300 Vineland Ave, Orlando, FL 32821",
     distance: "5-10 minutes from Disney Springs & WDW Resorts (approx. 4 miles)",
     phone: "(407) 239-6600",
-    website: "https://www.maryqueenoftheuniverse.org",
+    website: "https://maryqueenoftheuniverse.org/mass-times/",
     isFlagship: true,
     description: "Built specifically to provide a spiritual oasis for millions of Catholic visitors traveling to Walt Disney World. This magnificent Romanesque-style Basilica seats over 2,000 pilgrims and features a 10-foot bronze statue of Mary Queen of the Universe, an outdoor Rosary Garden, the Mother of God Sacred Art Museum, and the Blessed Sacrament Chapel.",
     liturgyNotes: "Solemn, reverent Roman Rite liturgies featuring professional choir, magnificent pipe organ, and beautiful sacred artwork.",
@@ -23,13 +23,13 @@ export const parishesData = [
       "Free ample car and motorcoach parking"
     ],
     massSchedule: {
-      sunday: ["7:30 AM", "10:00 AM (Solemn Choir)", "12:00 PM (Noon)", "6:00 PM"],
-      saturdayVigil: ["6:00 PM"],
-      weekday: ["8:30 AM (Monday – Friday)", "12:15 PM (Monday – Friday)", "8:30 AM (Saturday)"],
+      sunday: ["8:00 AM", "10:00 AM", "12:00 PM (Noon)", "2:00 PM (Polish)", "4:00 PM (Portuguese)"],
+      saturdayVigil: ["4:00 PM (Spanish)", "6:00 PM"],
+      weekday: ["9:00 AM and 12:00 PM (Monday–Friday)", "12:00 PM (Saturday)"],
       holyDays: ["Check shrine bulletin for solemnities"]
     },
-    confessions: "Monday – Friday: 11:30 AM - 12:00 PM; Saturday: 3:30 PM - 5:30 PM; Sunday: 1:30 PM - 3:00 PM",
-    languages: ["English", "Spanish assistance"],
+    confessions: "Sunday: 9:00 AM–noon; Saturday: 10:00 AM–4:00 PM; check the Basilica for weekday hours",
+    languages: ["English", "Spanish", "Polish", "Portuguese"],
     uberTip: "Ask driver for the front bell tower fountain entrance. Quick $8-$12 rideshare from Disney Springs hotels.",
     lat: 28.3888,
     lng: -81.4937

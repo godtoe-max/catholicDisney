@@ -33,11 +33,11 @@ var TRADITIONS_LITURGICAL = CD.TRADITIONS_LITURGICAL = global.TRADITIONS_LITURGI
       distance: "4.2 miles from Disney (approx. 10–12 min drive)",
       liturgyType: "Solemn Mass (Ordinary Form)",
       sundayMassTitle: "Sunday Mass",
-      sundayTimes: "7:30 AM, 9:30 AM, 11:30 AM, 6:00 PM (Sat Vigil: 6:00 PM)",
-      defaultTime: "7:30 AM or 9:30 AM",
-      confessions: "Mon–Sat: 3:00 PM – 4:00 PM, Sunday between Masses",
+      sundayTimes: "8:00 AM, 10:00 AM, and noon (Saturday vigil: 6:00 PM)",
+      defaultTime: "8:00 AM",
+      confessions: "Sunday: 9:00 AM–noon; Saturday: 10:00 AM–4:00 PM; check the Basilica for weekday hours",
       transitBufferMin: 45,
-      postMassGateArrival: "9:15 AM or 11:15 AM",
+      postMassGateArrival: "9:40 AM",
       specialNotes: "10-station outdoor Rosary Garden, Eucharistic Adoration Chapel & Sacred Art Museum",
       altParish: "Corpus Christi Catholic Church (Celebration, FL - 6.8 mi)"
     },
@@ -100,7 +100,7 @@ var TRADITIONS_LITURGICAL = CD.TRADITIONS_LITURGICAL = global.TRADITIONS_LITURGI
         isObligation: true,
         abrogationRule: "Always of strict obligation. Never abrogated regardless of day of week.",
         notes: "Christmas Day. Very high Disney attendance. Plan Mass attendance well in advance.",
-        massAtDisney: "Christmas Eve Vigils (4 PM, 6 PM, Midnight) and Christmas Day Masses at the Basilica."
+        massAtDisney: "Check the Basilica’s current bulletin for Christmas Eve and Christmas Day Mass times."
       }
     ],
     abstinenceRules: {
@@ -593,7 +593,7 @@ var DISNEY_ABSTINENCE_DINING = CD.DISNEY_ABSTINENCE_DINING = global.DISNEY_ABSTI
     land: "Disney Springs (Near Basilica)",
     type: "Casual & Table-Service",
     seafoodHighlights: "Famous Dubliner Irish Fish & Chips, Atlantic Salmon, Seafood Chowder.",
-    catholicTip: "Just 8 minutes from the Basilica of Mary Queen of the Universe. Ideal Friday dinner stop after attending 12:15 PM or 5:00 PM Mass!"
+    catholicTip: "Just 8 minutes from the Basilica of Mary Queen of the Universe. A Friday meal stop after the noon Mass."
   }
 ];
 
@@ -938,7 +938,7 @@ var parishesData = CD.parishesData = global.parishesData = [
     address: "8300 Vineland Ave, Orlando, FL 32821",
     distance: "5-10 minutes from Disney Springs & WDW Resorts (approx. 4 miles)",
     phone: "(407) 239-6600",
-    website: "https://www.maryqueenoftheuniverse.org",
+    website: "https://maryqueenoftheuniverse.org/mass-times/",
     isFlagship: true,
     description: "Built specifically to provide a spiritual oasis for millions of Catholic visitors traveling to Walt Disney World. This magnificent Romanesque-style Basilica seats over 2,000 pilgrims and features a 10-foot bronze statue of Mary Queen of the Universe, an outdoor Rosary Garden, the Mother of God Sacred Art Museum, and the Blessed Sacrament Chapel.",
     liturgyNotes: "Solemn, reverent Roman Rite liturgies featuring professional choir, magnificent pipe organ, and beautiful sacred artwork.",
@@ -951,13 +951,13 @@ var parishesData = CD.parishesData = global.parishesData = [
       "Free ample car and motorcoach parking"
     ],
     massSchedule: {
-      sunday: ["7:30 AM", "10:00 AM (Solemn Choir)", "12:00 PM (Noon)", "6:00 PM"],
-      saturdayVigil: ["6:00 PM"],
-      weekday: ["8:30 AM (Monday – Friday)", "12:15 PM (Monday – Friday)", "8:30 AM (Saturday)"],
+      sunday: ["8:00 AM", "10:00 AM", "12:00 PM (Noon)", "2:00 PM (Polish)", "4:00 PM (Portuguese)"],
+      saturdayVigil: ["4:00 PM (Spanish)", "6:00 PM"],
+      weekday: ["9:00 AM and 12:00 PM (Monday–Friday)", "12:00 PM (Saturday)"],
       holyDays: ["Check shrine bulletin for solemnities"]
     },
-    confessions: "Monday – Friday: 11:30 AM - 12:00 PM; Saturday: 3:30 PM - 5:30 PM; Sunday: 1:30 PM - 3:00 PM",
-    languages: ["English", "Spanish assistance"],
+    confessions: "Sunday: 9:00 AM–noon; Saturday: 10:00 AM–4:00 PM; check the Basilica for weekday hours",
+    languages: ["English", "Spanish", "Polish", "Portuguese"],
     uberTip: "Ask driver for the front bell tower fountain entrance. Quick $8-$12 rideshare from Disney Springs hotels.",
     lat: 28.3888,
     lng: -81.4937
@@ -9545,39 +9545,39 @@ var RIDE_TIERS = CD.RIDE_TIERS = global.RIDE_TIERS = {
 // Mass Schedule Presets with Travel & Transit Buffers
 var SUNDAY_MASS_PRESETS = CD.SUNDAY_MASS_PRESETS = global.SUNDAY_MASS_PRESETS = [
   {
-    id: "mary-queen-730",
-    name: "Basilica Mary Queen of the Universe - 7:30 AM",
+    id: "mary-queen-800",
+    name: "Basilica Mary Queen of the Universe - 8:00 AM",
     parish: "Basilica of the National Shrine of Mary, Queen of the Universe",
-    massTime: "7:30 AM",
-    massHour: 7.5,
+    massTime: "8:00 AM",
+    massHour: 8.0,
     massDurationMin: 55,
     transitBufferMin: 45, // Drive, TTC parking, monorail/ferry
-    gateArrivalHour: 9.17, // ~9:10 AM
-    gateArrivalFormatted: "9:10 AM",
+    gateArrivalHour: 9.67, // ~9:40 AM
+    gateArrivalFormatted: "9:40 AM",
     distanceMiles: 4.2
   },
   {
-    id: "mary-queen-930",
-    name: "Basilica Mary Queen of the Universe - 9:30 AM",
+    id: "mary-queen-1000",
+    name: "Basilica Mary Queen of the Universe - 10:00 AM",
     parish: "Basilica of the National Shrine of Mary, Queen of the Universe",
-    massTime: "9:30 AM",
-    massHour: 9.5,
+    massTime: "10:00 AM",
+    massHour: 10.0,
     massDurationMin: 60,
     transitBufferMin: 45,
-    gateArrivalHour: 11.25, // ~11:15 AM
-    gateArrivalFormatted: "11:15 AM",
+    gateArrivalHour: 11.75, // ~11:45 AM
+    gateArrivalFormatted: "11:45 AM",
     distanceMiles: 4.2
   },
   {
-    id: "mary-queen-1130",
-    name: "Basilica Mary Queen of the Universe - 11:30 AM",
+    id: "mary-queen-1200",
+    name: "Basilica Mary Queen of the Universe - 12:00 PM",
     parish: "Basilica of the National Shrine of Mary, Queen of the Universe",
-    massTime: "11:30 AM",
-    massHour: 11.5,
+    massTime: "12:00 PM",
+    massHour: 12.0,
     massDurationMin: 65,
     transitBufferMin: 45,
-    gateArrivalHour: 13.33, // ~1:20 PM
-    gateArrivalFormatted: "1:20 PM",
+    gateArrivalHour: 13.83, // ~1:50 PM
+    gateArrivalFormatted: "1:50 PM",
     distanceMiles: 4.2
   },
   {
@@ -10807,15 +10807,15 @@ function generateCoachingInsights({ massPreset, arrivalHour, totalPostedWaitMin,
       badgeColor: "#0369a1",
       text: `Arriving at the gates around ${massPreset.gateArrivalFormatted} places your family right in the midday park surge. E-ticket coasters are already at 75–95 min lines. Start your day with high-capacity classics in Adventureland or Liberty Square (*Pirates*, *Haunted Mansion*) while Fantasyland is bottlenecked. Save *Seven Dwarfs Mine Train* or *Space Mountain* for the evening fireworks lull.`
     });
-  } else if (arrivalHour < 9.5) {
+  } else if (arrivalHour < 10) {
     insights.push({
       type: "pacing",
       icon: "🌅",
-      title: "Rope Drop Advantage Unlocked!",
+      title: "Early Park Arrival",
       badge: "Peak Lull Advantage",
       badgeBg: "#dcfce7",
       badgeColor: "#15803d",
-      text: `By attending early 7:30 AM Mass (or the Saturday Vigil), you arrive at the park by ${massPreset.gateArrivalFormatted}. You will beat 70% of the daily crowd! Head directly to your top E-ticket headliner to walk on before lines double by 11:00 AM.`
+      text: `With ${massPreset.massTime}, your estimated park arrival is ${massPreset.gateArrivalFormatted}. Check the park opening time and current waits before choosing your first ride.`
     });
   }
 
@@ -11732,7 +11732,7 @@ if (typeof window !== 'undefined') {
 
 
 
-let selectedMassId = "mary-queen-730";
+let selectedMassId = "mary-queen-800";
 let selectedParkId = 6; // Magic Kingdom default
 let selectedCrowdKey = "moderate";
 let selectedDateStr = "2026-08-01"; // Default to August 1st to demonstrate exact calendar intelligence!
@@ -11756,7 +11756,7 @@ var initWaitTimesHub = CD.initWaitTimesHub = global.initWaitTimesHub = function(
       selectedMassId = "boniface-630";
     } else {
       selectedParkId = 6;
-      selectedMassId = "mary-queen-730";
+      selectedMassId = "mary-queen-800";
     }
     selectedRideIds = [];
     renderWaitTimesHub();
@@ -15260,7 +15260,7 @@ function buildCalendarItineraryDays({ startDate, duration, adults, kids, totalPa
 
     if (isSunday) {
       events.push({
-        time: church.defaultTime.split(' ')[0] || "8:00 AM",
+        time: church.defaultTime,
         title: `${church.sundayMassTitle} at ${church.shortName}`,
         description: `Attend ${church.liturgyType} at ${church.address} (${church.distance}). ${church.specialNotes}`
       });

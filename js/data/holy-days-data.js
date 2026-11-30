@@ -15,11 +15,11 @@ export const TRADITIONS_LITURGICAL = {
       distance: "4.2 miles from Disney (approx. 10–12 min drive)",
       liturgyType: "Solemn Mass (Ordinary Form)",
       sundayMassTitle: "Sunday Mass",
-      sundayTimes: "7:30 AM, 9:30 AM, 11:30 AM, 6:00 PM (Sat Vigil: 6:00 PM)",
-      defaultTime: "7:30 AM or 9:30 AM",
-      confessions: "Mon–Sat: 3:00 PM – 4:00 PM, Sunday between Masses",
+      sundayTimes: "8:00 AM, 10:00 AM, and noon (Saturday vigil: 6:00 PM)",
+      defaultTime: "8:00 AM",
+      confessions: "Sunday: 9:00 AM–noon; Saturday: 10:00 AM–4:00 PM; check the Basilica for weekday hours",
       transitBufferMin: 45,
-      postMassGateArrival: "9:15 AM or 11:15 AM",
+      postMassGateArrival: "9:40 AM",
       specialNotes: "10-station outdoor Rosary Garden, Eucharistic Adoration Chapel & Sacred Art Museum",
       altParish: "Corpus Christi Catholic Church (Celebration, FL - 6.8 mi)"
     },
@@ -82,7 +82,7 @@ export const TRADITIONS_LITURGICAL = {
         isObligation: true,
         abrogationRule: "Always of strict obligation. Never abrogated regardless of day of week.",
         notes: "Christmas Day. Very high Disney attendance. Plan Mass attendance well in advance.",
-        massAtDisney: "Christmas Eve Vigils (4 PM, 6 PM, Midnight) and Christmas Day Masses at the Basilica."
+        massAtDisney: "Check the Basilica’s current bulletin for Christmas Eve and Christmas Day Mass times."
       }
     ],
     abstinenceRules: {
@@ -575,7 +575,7 @@ export const DISNEY_ABSTINENCE_DINING = [
     land: "Disney Springs (Near Basilica)",
     type: "Casual & Table-Service",
     seafoodHighlights: "Famous Dubliner Irish Fish & Chips, Atlantic Salmon, Seafood Chowder.",
-    catholicTip: "Just 8 minutes from the Basilica of Mary Queen of the Universe. Ideal Friday dinner stop after attending 12:15 PM or 5:00 PM Mass!"
+    catholicTip: "Just 8 minutes from the Basilica of Mary Queen of the Universe. A Friday meal stop after the noon Mass."
   }
 ];
 

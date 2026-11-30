@@ -107,15 +107,15 @@ function generateCoachingInsights({ massPreset, arrivalHour, totalPostedWaitMin,
       badgeColor: "#0369a1",
       text: `Arriving at the gates around ${massPreset.gateArrivalFormatted} places your family right in the midday park surge. E-ticket coasters are already at 75–95 min lines. Start your day with high-capacity classics in Adventureland or Liberty Square (*Pirates*, *Haunted Mansion*) while Fantasyland is bottlenecked. Save *Seven Dwarfs Mine Train* or *Space Mountain* for the evening fireworks lull.`
     });
-  } else if (arrivalHour < 9.5) {
+  } else if (arrivalHour < 10) {
     insights.push({
       type: "pacing",
       icon: "🌅",
-      title: "Rope Drop Advantage Unlocked!",
+      title: "Early Park Arrival",
       badge: "Peak Lull Advantage",
       badgeBg: "#dcfce7",
       badgeColor: "#15803d",
-      text: `By attending early 7:30 AM Mass (or the Saturday Vigil), you arrive at the park by ${massPreset.gateArrivalFormatted}. You will beat 70% of the daily crowd! Head directly to your top E-ticket headliner to walk on before lines double by 11:00 AM.`
+      text: `With ${massPreset.massTime}, your estimated park arrival is ${massPreset.gateArrivalFormatted}. Check the park opening time and current waits before choosing your first ride.`
     });
   }
 

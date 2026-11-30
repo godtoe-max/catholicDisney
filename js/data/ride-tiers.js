@@ -100,39 +100,39 @@ export const RIDE_TIERS = {
 // Mass Schedule Presets with Travel & Transit Buffers
 export const SUNDAY_MASS_PRESETS = [
   {
-    id: "mary-queen-730",
-    name: "Basilica Mary Queen of the Universe - 7:30 AM",
+    id: "mary-queen-800",
+    name: "Basilica Mary Queen of the Universe - 8:00 AM",
     parish: "Basilica of the National Shrine of Mary, Queen of the Universe",
-    massTime: "7:30 AM",
-    massHour: 7.5,
+    massTime: "8:00 AM",
+    massHour: 8.0,
     massDurationMin: 55,
     transitBufferMin: 45, // Drive, TTC parking, monorail/ferry
-    gateArrivalHour: 9.17, // ~9:10 AM
-    gateArrivalFormatted: "9:10 AM",
+    gateArrivalHour: 9.67, // ~9:40 AM
+    gateArrivalFormatted: "9:40 AM",
     distanceMiles: 4.2
   },
   {
-    id: "mary-queen-930",
-    name: "Basilica Mary Queen of the Universe - 9:30 AM",
+    id: "mary-queen-1000",
+    name: "Basilica Mary Queen of the Universe - 10:00 AM",
     parish: "Basilica of the National Shrine of Mary, Queen of the Universe",
-    massTime: "9:30 AM",
-    massHour: 9.5,
+    massTime: "10:00 AM",
+    massHour: 10.0,
     massDurationMin: 60,
     transitBufferMin: 45,
-    gateArrivalHour: 11.25, // ~11:15 AM
-    gateArrivalFormatted: "11:15 AM",
+    gateArrivalHour: 11.75, // ~11:45 AM
+    gateArrivalFormatted: "11:45 AM",
     distanceMiles: 4.2
   },
   {
-    id: "mary-queen-1130",
-    name: "Basilica Mary Queen of the Universe - 11:30 AM",
+    id: "mary-queen-1200",
+    name: "Basilica Mary Queen of the Universe - 12:00 PM",
     parish: "Basilica of the National Shrine of Mary, Queen of the Universe",
-    massTime: "11:30 AM",
-    massHour: 11.5,
+    massTime: "12:00 PM",
+    massHour: 12.0,
     massDurationMin: 65,
     transitBufferMin: 45,
-    gateArrivalHour: 13.33, // ~1:20 PM
-    gateArrivalFormatted: "1:20 PM",
+    gateArrivalHour: 13.83, // ~1:50 PM
+    gateArrivalFormatted: "1:50 PM",
     distanceMiles: 4.2
   },
   {
