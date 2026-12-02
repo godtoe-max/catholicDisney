@@ -78,19 +78,19 @@ export const parishesData = [
     website: "https://orlandobyzantine.com",
     isFlagship: false,
     description: "In full communion with Rome and the Pope, St. Nicholas celebrates the ancient Eastern Byzantine Liturgy of St. John Chrysostom. The church features an ornate gilded iconostasis (icon screen), traditional chanting, abundant incense, and profound mystical reverence.",
-    liturgyNotes: "Divine Liturgy of St. John Chrysostom. Holy Communion is administered under both species (Body and Precious Blood) via liturgical spoon while standing. Fulfills the Sunday Catholic Mass obligation.",
+    liturgyNotes: "Sunday Divine Liturgy fulfills the Sunday obligation. Separately scheduled Vespers does not include the Eucharist and is not a vigil Mass.",
     features: [
       "Stunning hand-painted Eastern Iconography and Iconostasis",
       "Traditional 4-part a cappella Byzantine choral chanting",
       "Close proximity to Sand Lake Road Restaurant Row"
     ],
     massSchedule: {
-      sunday: ["10:00 AM (Divine Liturgy of St. John Chrysostom)"],
-      saturdayVigil: ["5:00 PM (Great Vespers / Divine Liturgy)"],
-      weekday: ["9:00 AM (Feast Days)"],
-      holyDays: ["7:00 PM (Divine Liturgy)"]
+      sunday: ["10:30 AM (Divine Liturgy of St. John Chrysostom)"],
+      saturdayVigil: [],
+      weekday: ["See the parish calendar for weekday services."],
+      holyDays: ["See the parish calendar for feast-day services."]
     },
-    confessions: "Sunday: 9:15 AM - 9:45 AM or before any service",
+    confessions: "Arrive at least 30 minutes before Sunday Divine Liturgy and tell the greeter.",
     languages: ["English", "Old Church Slavonic (select hymns)"],
     uberTip: "Direct route north via I-4 or Turkey Lake Road.",
     lat: 28.4502,
@@ -118,11 +118,11 @@ export const parishesData = [
     ],
     massSchedule: {
       sunday: ["2:00 PM (Traditional Latin Mass / 1962 Missal)", "8:00 AM (Novus Ordo - Main Church)", "10:00 AM (Novus Ordo - Main Church)", "12:00 PM (Spanish - Main Church)"],
-      saturdayVigil: ["4:00 PM (Main Church)"],
-      weekday: ["8:30 AM (Mon–Fri Novus Ordo at Historic Chapel)"],
+      saturdayVigil: ["5:00 PM (Main Church, 3280 W. 1st St.)"],
+      weekday: ["8:30 AM (Mon–Sat at the Historic Chapel)"],
       holyDays: ["Check parish bulletin for Latin Mass solemnity times"]
     },
-    confessions: "Sunday: 1:15 PM - 1:45 PM (before Latin Mass) & Saturday: 3:00 PM - 3:45 PM",
+    confessions: "Friday and Saturday: 9:00–10:00 AM at the Historic Chapel; check the parish schedule for other times.",
     languages: ["Latin (1962 Missal)", "English readings & homily"],
     uberTip: "Take I-4 East / Express lanes north toward Sanford; visit historic downtown Sanford along Lake Monroe afterwards.",
     lat: 28.8056,

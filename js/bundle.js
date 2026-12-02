@@ -50,7 +50,14 @@ var TRADITIONS_LITURGICAL = CD.TRADITIONS_LITURGICAL = global.TRADITIONS_LITURGI
         isObligation: true,
         abrogationRule: "Abrogated (not of obligation) if falling on a Saturday or Monday in the USA.",
         notes: "Celebrates the Divine Maternity of the Theotokos. Octave of the Nativity.",
-        massAtDisney: "Special Masses celebrated at Basilica Mary Queen of the Universe at 8:00 AM, 10:00 AM, 12:00 PM."
+        massAtDisney: "Check the Basilica’s current bulletin for January 1 Mass times.",
+        scheduleVerificationUrl: "https://donate.mqus.org/this-weeks-bulletin",
+        verifiedSchedule: {
+          year: 2027,
+          time: "9:00 AM",
+          times: "9:00 AM and noon (English)",
+          url: "https://massintentions.com/calendars/external/125?date=2027-01-01"
+        }
       },
       {
         feast: "The Ascension of the Lord",
@@ -90,7 +97,14 @@ var TRADITIONS_LITURGICAL = CD.TRADITIONS_LITURGICAL = global.TRADITIONS_LITURGI
         isObligation: true,
         abrogationRule: "Patronal Feastday of the United States. Obligation remains even if celebrated on adjacent days, per USCCB norm.",
         notes: "Patronal Feast of the USA. If Dec 8 falls on an Advent Sunday, the liturgy transfers to Monday Dec 9.",
-        massAtDisney: "Solemn Masses at Basilica Mary Queen of the Universe."
+        massAtDisney: "Check the Basilica’s current bulletin for December 8 Mass times.",
+        scheduleVerificationUrl: "https://donate.mqus.org/this-weeks-bulletin",
+        verifiedSchedule: {
+          year: 2026,
+          time: "9:00 AM",
+          times: "9:00 AM, noon, and 6:00 PM (English)",
+          url: "https://massintentions.com/calendars/external/125?date=2026-12-01"
+        }
       },
       {
         feast: "The Nativity of the Lord (Christmas)",
@@ -100,7 +114,15 @@ var TRADITIONS_LITURGICAL = CD.TRADITIONS_LITURGICAL = global.TRADITIONS_LITURGI
         isObligation: true,
         abrogationRule: "Always of strict obligation. Never abrogated regardless of day of week.",
         notes: "Christmas Day. Very high Disney attendance. Plan Mass attendance well in advance.",
-        massAtDisney: "Check the Basilica’s current bulletin for Christmas Eve and Christmas Day Mass times."
+        massAtDisney: "Check the Basilica’s current bulletin for Christmas Eve and Christmas Day Mass times.",
+        scheduleVerificationUrl: "https://donate.mqus.org/this-weeks-bulletin",
+        verifiedSchedule: {
+          year: 2026,
+          time: "8:00 AM",
+          times: "8:00 AM, 10:00 AM, and noon (English); 2:00 PM (Polish, on the Basilica’s Christmas schedule but not on its Mass intentions calendar); 4:00 PM (Portuguese)",
+          url: "https://maryqueenoftheuniverse.org/upcoming-events/christmas-eve-christmas-day/",
+          eveTimes: "Christmas Eve 2026 at the Basilica: 4:00 PM, 6:00 PM, and 10:00 PM (English); 8:00 PM (Spanish). The Mass intentions calendar also lists 9:00 AM at the Basilica and a separate 5:00 PM Disney Mass without a confirmed venue or access details."
+        }
       }
     ],
     abstinenceRules: {
@@ -137,15 +159,16 @@ var TRADITIONS_LITURGICAL = CD.TRADITIONS_LITURGICAL = global.TRADITIONS_LITURGI
     churchInfo: {
       parishName: "All Souls Historic Chapel / Central Florida Latin Mass",
       shortName: "All Souls Historic Chapel (TLM)",
-      address: "800 S Oak Ave, Sanford, FL 32771 / Regional Central FL Apostolates",
+      address: "800 S Oak Ave, Sanford, FL 32771",
       distance: "Approx. 35–40 min drive from Walt Disney World",
       liturgyType: "Traditional Latin Mass (1962 Missale Romanum)",
       sundayMassTitle: "Traditional Latin Mass (TLM)",
-      sundayTimes: "8:00 AM (Low Mass) & 10:30 AM (Missa Cantata / High Mass)",
-      defaultTime: "8:00 AM Low Mass",
-      confessions: "Available 30 minutes before each Holy Mass",
+      sundayTimes: "2:00 PM at the Historic Chapel (1st & 3rd Sundays: Low Mass; 2nd & 4th: High Mass; 5th: alternating)",
+      defaultTime: "2:00 PM",
+      sundayScheduleUrl: "https://www.asccsanford.org/mass-times",
+      sundayPlanNote: "Low Mass on the first and third Sundays; High Mass on the second and fourth. Check the parish for fifth Sundays and exceptions. The 8:00 AM Mass is at the separate Main Church.",
+      confessions: "Check the parish schedule for listed times or contact the parish for an appointment.",
       transitBufferMin: 55,
-      postMassGateArrival: "10:00 AM",
       specialNotes: "Reverent ad orientem liturgy, Gregorian chant, traditional Latin vestments & altar rail communion",
       altParish: "Queen of Peace Catholic Church (Ocala, FL - Diocesan TLM)"
     },
@@ -249,11 +272,12 @@ var TRADITIONS_LITURGICAL = CD.TRADITIONS_LITURGICAL = global.TRADITIONS_LITURGI
       distance: "12 miles from Disney (approx. 18–20 min drive)",
       liturgyType: "Divine Liturgy of St. John Chrysostom",
       sundayMassTitle: "Sunday Divine Liturgy",
-      sundayTimes: "10:00 AM (Chanted Divine Liturgy)",
-      defaultTime: "10:00 AM Divine Liturgy",
-      confessions: "9:15 AM before Divine Liturgy or upon request with Father",
+      sundayTimes: "10:30 AM (Divine Liturgy of St. John Chrysostom)",
+      defaultTime: "10:30 AM",
+      sundayScheduleUrl: "https://orlandobyzantine.com/",
+      sundayPlanNote: "For confession, arrive at least 30 minutes early and tell the greeter. Separately scheduled Vespers does not include the Eucharist.",
+      confessions: "Arrive at least 30 minutes before Sunday Divine Liturgy and tell the greeter.",
       transitBufferMin: 50,
-      postMassGateArrival: "12:15 PM",
       specialNotes: "Traditional Byzantine iconostasis, incense, sung congregational chant, anointing on feast days",
       altParish: "St. Mary's Ukrainian Catholic Church (Apopka, FL)"
     },
@@ -1006,19 +1030,19 @@ var parishesData = CD.parishesData = global.parishesData = [
     website: "https://orlandobyzantine.com",
     isFlagship: false,
     description: "In full communion with Rome and the Pope, St. Nicholas celebrates the ancient Eastern Byzantine Liturgy of St. John Chrysostom. The church features an ornate gilded iconostasis (icon screen), traditional chanting, abundant incense, and profound mystical reverence.",
-    liturgyNotes: "Divine Liturgy of St. John Chrysostom. Holy Communion is administered under both species (Body and Precious Blood) via liturgical spoon while standing. Fulfills the Sunday Catholic Mass obligation.",
+    liturgyNotes: "Sunday Divine Liturgy fulfills the Sunday obligation. Separately scheduled Vespers does not include the Eucharist and is not a vigil Mass.",
     features: [
       "Stunning hand-painted Eastern Iconography and Iconostasis",
       "Traditional 4-part a cappella Byzantine choral chanting",
       "Close proximity to Sand Lake Road Restaurant Row"
     ],
     massSchedule: {
-      sunday: ["10:00 AM (Divine Liturgy of St. John Chrysostom)"],
-      saturdayVigil: ["5:00 PM (Great Vespers / Divine Liturgy)"],
-      weekday: ["9:00 AM (Feast Days)"],
-      holyDays: ["7:00 PM (Divine Liturgy)"]
+      sunday: ["10:30 AM (Divine Liturgy of St. John Chrysostom)"],
+      saturdayVigil: [],
+      weekday: ["See the parish calendar for weekday services."],
+      holyDays: ["See the parish calendar for feast-day services."]
     },
-    confessions: "Sunday: 9:15 AM - 9:45 AM or before any service",
+    confessions: "Arrive at least 30 minutes before Sunday Divine Liturgy and tell the greeter.",
     languages: ["English", "Old Church Slavonic (select hymns)"],
     uberTip: "Direct route north via I-4 or Turkey Lake Road.",
     lat: 28.4502,
@@ -1046,11 +1070,11 @@ var parishesData = CD.parishesData = global.parishesData = [
     ],
     massSchedule: {
       sunday: ["2:00 PM (Traditional Latin Mass / 1962 Missal)", "8:00 AM (Novus Ordo - Main Church)", "10:00 AM (Novus Ordo - Main Church)", "12:00 PM (Spanish - Main Church)"],
-      saturdayVigil: ["4:00 PM (Main Church)"],
-      weekday: ["8:30 AM (Mon–Fri Novus Ordo at Historic Chapel)"],
+      saturdayVigil: ["5:00 PM (Main Church, 3280 W. 1st St.)"],
+      weekday: ["8:30 AM (Mon–Sat at the Historic Chapel)"],
       holyDays: ["Check parish bulletin for Latin Mass solemnity times"]
     },
-    confessions: "Sunday: 1:15 PM - 1:45 PM (before Latin Mass) & Saturday: 3:00 PM - 3:45 PM",
+    confessions: "Friday and Saturday: 9:00–10:00 AM at the Historic Chapel; check the parish schedule for other times.",
     languages: ["Latin (1962 Missal)", "English readings & homily"],
     uberTip: "Take I-4 East / Express lanes north toward Sanford; visit historic downtown Sanford along Lake Monroe afterwards.",
     lat: 28.8056,
@@ -9746,7 +9770,7 @@ var DISNEYLAND_TRADITIONS_LITURGICAL = CD.DISNEYLAND_TRADITIONS_LITURGICAL = glo
         "Extensive 34-acre pilgrimage campus with outdoor Stations of the Cross"
       ]
     },
-    holyDays: TRADITIONS_LITURGICAL.roman.holyDays.map(hd => ({
+    holyDays: TRADITIONS_LITURGICAL.roman.holyDays.map(({ verifiedSchedule, scheduleVerificationUrl, ...hd }) => ({
       ...hd,
       massAtDisney: `Special Holy Day Masses celebrated at Christ Cathedral (Garden Grove - 8 mins) & St. Boniface (Anaheim - 5 mins).`
     }))
@@ -9772,7 +9796,7 @@ var DISNEYLAND_TRADITIONS_LITURGICAL = CD.DISNEYLAND_TRADITIONS_LITURGICAL = glo
         "Generous confession availability before and during every Mass"
       ]
     },
-    holyDays: (TRADITIONS_LITURGICAL.tlm.holyDays || TRADITIONS_LITURGICAL.roman.holyDays).map(hd => ({
+    holyDays: (TRADITIONS_LITURGICAL.tlm.holyDays || TRADITIONS_LITURGICAL.roman.holyDays).map(({ verifiedSchedule, scheduleVerificationUrl, ...hd }) => ({
       ...hd,
       massAtDisney: `Traditional Latin High & Low Masses celebrated at St. John the Baptist in Costa Mesa (14 mins from Disneyland).`
     }))
@@ -9798,7 +9822,7 @@ var DISNEYLAND_TRADITIONS_LITURGICAL = CD.DISNEYLAND_TRADITIONS_LITURGICAL = glo
         "Communion under both species via liturgical golden spoon (leavened bread & consecrated wine)"
       ]
     },
-    holyDays: (TRADITIONS_LITURGICAL.byzantine.holyDays || TRADITIONS_LITURGICAL.roman.holyDays).map(hd => ({
+    holyDays: (TRADITIONS_LITURGICAL.byzantine.holyDays || TRADITIONS_LITURGICAL.roman.holyDays).map(({ verifiedSchedule, scheduleVerificationUrl, ...hd }) => ({
       ...hd,
       massAtDisney: `Feast Day Divine Liturgy celebrated at Annunciation Byzantine Church (6 mins from Disneyland gates on Ball Rd).`
     }))
@@ -9824,7 +9848,7 @@ var DISNEYLAND_TRADITIONS_LITURGICAL = CD.DISNEYLAND_TRADITIONS_LITURGICAL = glo
         "Welcoming large-family fellowship and hospitality after Mass"
       ]
     },
-    holyDays: (TRADITIONS_LITURGICAL.ordinariate.holyDays || TRADITIONS_LITURGICAL.roman.holyDays).map(hd => ({
+    holyDays: (TRADITIONS_LITURGICAL.ordinariate.holyDays || TRADITIONS_LITURGICAL.roman.holyDays).map(({ verifiedSchedule, scheduleVerificationUrl, ...hd }) => ({
       ...hd,
       massAtDisney: `Solemn Sung Mass celebrated by Blessed John Henry Newman Ordinariate Community at Queen of Life Chapel (Irvine).`
     }))
@@ -14159,7 +14183,11 @@ var renderLiturgicalHub = CD.renderLiturgicalHub = global.renderLiturgicalHub = 
               <!-- Mass at Disney Tip -->
               <div style="border-top: 1px dashed #e2e8f0; padding-top: 12px; margin-top: 10px; font-size: 0.84rem; color: #1e40af;">
                 <strong>⛪ Where to Fulfill Near Disney:</strong><br>
-                ${hd.massAtDisney}
+                ${hd.verifiedSchedule
+                  ? `<strong>${hd.verifiedSchedule.year} Basilica Mass times:</strong> ${hd.verifiedSchedule.times}.
+                    ${hd.verifiedSchedule.eveTimes ? `<br>${hd.verifiedSchedule.eveTimes}` : ""}
+                    <a href="${hd.verifiedSchedule.url}" target="_blank" rel="noopener noreferrer">Basilica schedule ↗</a>`
+                  : hd.massAtDisney}
               </div>
             </div>
           `).join('')}
@@ -14953,9 +14981,10 @@ var generateCustomItinerary = CD.generateCustomItinerary = global.generateCustom
                 ${day.isHolyDay ? `
                   <div style="margin-bottom: 6px; font-size: 0.88rem; color: #991b1b;">
                     <strong>🔴 Holy Day Precept:</strong> ${day.holyDayGuidance}
+                    ${day.holyDayScheduleUrl ? `<a href="${day.holyDayScheduleUrl}" target="_blank" rel="noopener noreferrer">${day.verifiedHolyDayMass ? "Basilica schedule" : "Basilica bulletin"} ↗</a>` : ''}
                   </div>
                 ` : ''}
-                ${day.isSunday ? `
+                ${day.isSunday && !day.holyDayScheduleUrl ? `
                   <div style="margin-bottom: 6px; font-size: 0.88rem; color: #92400e;">
                     <strong>⛪ Sunday Mass (${tradition.name}):</strong> ${church.sundayTimes} at <em>${church.parishName}</em> (${church.address}). Arrive at ${day.parkName} at approx. ${church.postMassGateArrival} (includes transit/parking buffer).
                   </div>
@@ -14979,7 +15008,9 @@ var generateCustomItinerary = CD.generateCustomItinerary = global.generateCustom
                   <span style="font-weight: 800; color: #1a73e8; font-size: 0.88rem; min-width: 75px;">${ev.time}</span>
                   <div>
                     <strong style="color: #0f172a; font-size: 0.95rem;">${ev.title}</strong>
-                    <div style="color: #475569; font-size: 0.88rem; margin-top: 2px;">${ev.description}</div>
+                    <div style="color: #475569; font-size: 0.88rem; margin-top: 2px;">${ev.description}
+                      ${ev.scheduleUrl ? `<a href="${ev.scheduleUrl}" target="_blank" rel="noopener noreferrer">Parish schedule ↗</a>` : ''}
+                    </div>
                   </div>
                 </li>
               `).join('')}
@@ -15220,6 +15251,8 @@ function buildCalendarItineraryDays({ startDate, duration, adults, kids, totalPa
     let isSolemnity = false;
     let holyDayName = "";
     let holyDayGuidance = "";
+    let holyDayScheduleUrl = "";
+    let verifiedHolyDayMass = null;
 
     if (tradition && tradition.holyDays) {
       const match = tradition.holyDays.find(hd => hd.month === month && hd.day === dayOfMonth);
@@ -15227,7 +15260,14 @@ function buildCalendarItineraryDays({ startDate, duration, adults, kids, totalPa
         isHolyDay = true;
         isSolemnity = true;
         holyDayName = match.feast;
-        holyDayGuidance = `${match.notes} Mass obligation is celebrated locally: ${match.massAtDisney}`;
+        const schedule = match.verifiedSchedule;
+        verifiedHolyDayMass = schedule?.year === currentDate.getFullYear() ? schedule : null;
+        holyDayScheduleUrl = verifiedHolyDayMass?.url || match.scheduleVerificationUrl || "";
+        holyDayGuidance = verifiedHolyDayMass
+          ? `Confirmed Basilica Mass times (Orlando local time): ${verifiedHolyDayMass.times}.`
+          : holyDayScheduleUrl
+            ? `Mass times for ${currentDate.getFullYear()} are unconfirmed. ${match.massAtDisney}`
+            : `${match.notes} Mass obligation is celebrated locally: ${match.massAtDisney}`;
       }
     }
 
@@ -15257,8 +15297,34 @@ function buildCalendarItineraryDays({ startDate, duration, adults, kids, totalPa
     const largeFamilyTip = largeFamilyTips[i % largeFamilyTips.length];
 
     const events = [];
+    const flexibleSunday = isSunday && church.sundayScheduleUrl && !holyDayScheduleUrl;
 
-    if (isSunday) {
+    if (holyDayScheduleUrl) {
+      events.push({
+        time: verifiedHolyDayMass?.time || "Unconfirmed",
+        title: `Holy Day Mass: ${holyDayName}`,
+        description: verifiedHolyDayMass
+          ? `Suggested morning Mass at ${church.shortName} (${church.address}). Other listed times: see the Basilica schedule above.`
+          : `Confirm the Mass time with ${church.shortName} (${church.address}) before leaving.`
+      });
+      events.push({
+        time: "Flexible",
+        title: `Arrival at ${parkInfo.parkName}`,
+        description: "Plan your park arrival after you choose a confirmed Mass and allow time for travel and parking."
+      });
+    } else if (flexibleSunday) {
+      events.push({
+        time: church.defaultTime,
+        title: `${church.sundayMassTitle} at ${church.shortName}`,
+        description: `${church.address}. ${church.sundayPlanNote}`,
+        scheduleUrl: church.sundayScheduleUrl
+      });
+      events.push({
+        time: "Flexible",
+        title: `Visit ${parkInfo.parkName} after the service`,
+        description: "Allow time for the service, travel, and parking. Check park hours before planning your visit."
+      });
+    } else if (isSunday) {
       events.push({
         time: church.defaultTime,
         title: `${church.sundayMassTitle} at ${church.shortName}`,
@@ -15288,37 +15354,39 @@ function buildCalendarItineraryDays({ startDate, duration, adults, kids, totalPa
       });
     }
 
-    if (!chosenParkId.includes("rest") && !chosenParkId.includes("travel") && !chosenParkId.includes("springs")) {
+    if (!flexibleSunday) {
+      if (!chosenParkId.includes("rest") && !chosenParkId.includes("travel") && !chosenParkId.includes("springs")) {
+        events.push({
+          time: holyDayScheduleUrl ? "At the park" : "11:00 AM",
+          title: "Queue Rosary Devotion in Line",
+          description: `During your first 35+ minute queue at ${parkInfo.parkName}, gather the family to pray 1 to 2 decades of the Queue Rosary together.`
+        });
+      }
+
       events.push({
-        time: "11:00 AM",
-        title: "Queue Rosary Devotion in Line",
-        description: `During your first 35+ minute queue at ${parkInfo.parkName}, gather the family to pray 1 to 2 decades of the Queue Rosary together.`
+        time: "1:30 PM",
+        title: solemnityLiftsFridayFast
+          ? `Celebratory Solemnity Feast at ${parkInfo.food.split(' (')[0]}`
+          : (isAbstinenceDay ? `Meatless Lunch at ${parkInfo.food.split(' (')[0]}` : `Family Lunch at ${parkInfo.parkName}`),
+        description: solemnityLiftsFridayFast
+          ? `Under Canon 1251, Friday fast is lifted today for the Solemnity of ${holyDayName}! Enjoy a joyful family celebratory meal.`
+          : (isAbstinenceDay
+              ? `Enjoy delicious seafood or plant-based meals at ${parkInfo.food}. Honor your Friday penance joyfully!`
+              : `Hydrate and rest during midday heat. Pray the family blessing before meals.`)
+      });
+
+      events.push({
+        time: "3:30 PM",
+        title: `Midday Break: ${parkInfo.afternoonNook.split(' & ')[0]}`,
+        description: parkInfo.afternoonNook
+      });
+
+      events.push({
+        time: "8:30 PM",
+        title: parkInfo.eveningEvent,
+        description: "Enjoy peaceful nighttime touring when queues drop significantly."
       });
     }
-
-    events.push({
-      time: "1:30 PM",
-      title: solemnityLiftsFridayFast 
-        ? `Celebratory Solemnity Feast at ${parkInfo.food.split(' (')[0]}` 
-        : (isAbstinenceDay ? `Meatless Lunch at ${parkInfo.food.split(' (')[0]}` : `Family Lunch at ${parkInfo.parkName}`),
-      description: solemnityLiftsFridayFast
-        ? `Under Canon 1251, Friday fast is lifted today for the Solemnity of ${holyDayName}! Enjoy a joyful family celebratory meal.`
-        : (isAbstinenceDay 
-            ? `Enjoy delicious seafood or plant-based meals at ${parkInfo.food}. Honor your Friday penance joyfully!`
-            : `Hydrate and rest during midday heat. Pray the family blessing before meals.`)
-    });
-
-    events.push({
-      time: "3:30 PM",
-      title: `Midday Break: ${parkInfo.afternoonNook.split(' & ')[0]}`,
-      description: parkInfo.afternoonNook
-    });
-
-    events.push({
-      time: "8:30 PM",
-      title: parkInfo.eveningEvent,
-      description: "Enjoy peaceful nighttime touring when queues drop significantly."
-    });
 
     days.push({
       formattedDate,
@@ -15331,6 +15399,8 @@ function buildCalendarItineraryDays({ startDate, duration, adults, kids, totalPa
       isHolyDay,
       holyDayName,
       holyDayGuidance,
+      holyDayScheduleUrl,
+      verifiedHolyDayMass,
       crowd,
       title: `${parkInfo.icon} ${parkInfo.parkName}: ${isHolyDay ? holyDayName : isSunday ? `${church.sundayMassTitle} & Wonder` : 'Family Pilgrimage Adventure'}`,
       theme: isHolyDay ? `Honoring ${holyDayName}` : parkInfo.theme,

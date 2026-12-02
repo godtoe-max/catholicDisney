@@ -609,9 +609,10 @@ export function generateCustomItinerary() {
                 ${day.isHolyDay ? `
                   <div style="margin-bottom: 6px; font-size: 0.88rem; color: #991b1b;">
                     <strong>🔴 Holy Day Precept:</strong> ${day.holyDayGuidance}
+                    ${day.holyDayScheduleUrl ? `<a href="${day.holyDayScheduleUrl}" target="_blank" rel="noopener noreferrer">${day.verifiedHolyDayMass ? "Basilica schedule" : "Basilica bulletin"} ↗</a>` : ''}
                   </div>
                 ` : ''}
-                ${day.isSunday ? `
+                ${day.isSunday && !day.holyDayScheduleUrl ? `
                   <div style="margin-bottom: 6px; font-size: 0.88rem; color: #92400e;">
                     <strong>⛪ Sunday Mass (${tradition.name}):</strong> ${church.sundayTimes} at <em>${church.parishName}</em> (${church.address}). Arrive at ${day.parkName} at approx. ${church.postMassGateArrival} (includes transit/parking buffer).
                   </div>
@@ -635,7 +636,9 @@ export function generateCustomItinerary() {
                   <span style="font-weight: 800; color: #1a73e8; font-size: 0.88rem; min-width: 75px;">${ev.time}</span>
                   <div>
                     <strong style="color: #0f172a; font-size: 0.95rem;">${ev.title}</strong>
-                    <div style="color: #475569; font-size: 0.88rem; margin-top: 2px;">${ev.description}</div>
+                    <div style="color: #475569; font-size: 0.88rem; margin-top: 2px;">${ev.description}
+                      ${ev.scheduleUrl ? `<a href="${ev.scheduleUrl}" target="_blank" rel="noopener noreferrer">Parish schedule ↗</a>` : ''}
+                    </div>
                   </div>
                 </li>
               `).join('')}
@@ -876,6 +879,8 @@ function buildCalendarItineraryDays({ startDate, duration, adults, kids, totalPa
     let isSolemnity = false;
     let holyDayName = "";
     let holyDayGuidance = "";
+    let holyDayScheduleUrl = "";
+    let verifiedHolyDayMass = null;
 
     if (tradition && tradition.holyDays) {
       const match = tradition.holyDays.find(hd => hd.month === month && hd.day === dayOfMonth);
@@ -883,7 +888,14 @@ function buildCalendarItineraryDays({ startDate, duration, adults, kids, totalPa
         isHolyDay = true;
         isSolemnity = true;
         holyDayName = match.feast;
-        holyDayGuidance = `${match.notes} Mass obligation is celebrated locally: ${match.massAtDisney}`;
+        const schedule = match.verifiedSchedule;
+        verifiedHolyDayMass = schedule?.year === currentDate.getFullYear() ? schedule : null;
+        holyDayScheduleUrl = verifiedHolyDayMass?.url || match.scheduleVerificationUrl || "";
+        holyDayGuidance = verifiedHolyDayMass
+          ? `Confirmed Basilica Mass times (Orlando local time): ${verifiedHolyDayMass.times}.`
+          : holyDayScheduleUrl
+            ? `Mass times for ${currentDate.getFullYear()} are unconfirmed. ${match.massAtDisney}`
+            : `${match.notes} Mass obligation is celebrated locally: ${match.massAtDisney}`;
       }
     }
 
@@ -913,8 +925,34 @@ function buildCalendarItineraryDays({ startDate, duration, adults, kids, totalPa
     const largeFamilyTip = largeFamilyTips[i % largeFamilyTips.length];
 
     const events = [];
+    const flexibleSunday = isSunday && church.sundayScheduleUrl && !holyDayScheduleUrl;
 
-    if (isSunday) {
+    if (holyDayScheduleUrl) {
+      events.push({
+        time: verifiedHolyDayMass?.time || "Unconfirmed",
+        title: `Holy Day Mass: ${holyDayName}`,
+        description: verifiedHolyDayMass
+          ? `Suggested morning Mass at ${church.shortName} (${church.address}). Other listed times: see the Basilica schedule above.`
+          : `Confirm the Mass time with ${church.shortName} (${church.address}) before leaving.`
+      });
+      events.push({
+        time: "Flexible",
+        title: `Arrival at ${parkInfo.parkName}`,
+        description: "Plan your park arrival after you choose a confirmed Mass and allow time for travel and parking."
+      });
+    } else if (flexibleSunday) {
+      events.push({
+        time: church.defaultTime,
+        title: `${church.sundayMassTitle} at ${church.shortName}`,
+        description: `${church.address}. ${church.sundayPlanNote}`,
+        scheduleUrl: church.sundayScheduleUrl
+      });
+      events.push({
+        time: "Flexible",
+        title: `Visit ${parkInfo.parkName} after the service`,
+        description: "Allow time for the service, travel, and parking. Check park hours before planning your visit."
+      });
+    } else if (isSunday) {
       events.push({
         time: church.defaultTime,
         title: `${church.sundayMassTitle} at ${church.shortName}`,
@@ -944,37 +982,39 @@ function buildCalendarItineraryDays({ startDate, duration, adults, kids, totalPa
       });
     }
 
-    if (!chosenParkId.includes("rest") && !chosenParkId.includes("travel") && !chosenParkId.includes("springs")) {
+    if (!flexibleSunday) {
+      if (!chosenParkId.includes("rest") && !chosenParkId.includes("travel") && !chosenParkId.includes("springs")) {
+        events.push({
+          time: holyDayScheduleUrl ? "At the park" : "11:00 AM",
+          title: "Queue Rosary Devotion in Line",
+          description: `During your first 35+ minute queue at ${parkInfo.parkName}, gather the family to pray 1 to 2 decades of the Queue Rosary together.`
+        });
+      }
+
       events.push({
-        time: "11:00 AM",
-        title: "Queue Rosary Devotion in Line",
-        description: `During your first 35+ minute queue at ${parkInfo.parkName}, gather the family to pray 1 to 2 decades of the Queue Rosary together.`
+        time: "1:30 PM",
+        title: solemnityLiftsFridayFast
+          ? `Celebratory Solemnity Feast at ${parkInfo.food.split(' (')[0]}`
+          : (isAbstinenceDay ? `Meatless Lunch at ${parkInfo.food.split(' (')[0]}` : `Family Lunch at ${parkInfo.parkName}`),
+        description: solemnityLiftsFridayFast
+          ? `Under Canon 1251, Friday fast is lifted today for the Solemnity of ${holyDayName}! Enjoy a joyful family celebratory meal.`
+          : (isAbstinenceDay
+              ? `Enjoy delicious seafood or plant-based meals at ${parkInfo.food}. Honor your Friday penance joyfully!`
+              : `Hydrate and rest during midday heat. Pray the family blessing before meals.`)
+      });
+
+      events.push({
+        time: "3:30 PM",
+        title: `Midday Break: ${parkInfo.afternoonNook.split(' & ')[0]}`,
+        description: parkInfo.afternoonNook
+      });
+
+      events.push({
+        time: "8:30 PM",
+        title: parkInfo.eveningEvent,
+        description: "Enjoy peaceful nighttime touring when queues drop significantly."
       });
     }
-
-    events.push({
-      time: "1:30 PM",
-      title: solemnityLiftsFridayFast 
-        ? `Celebratory Solemnity Feast at ${parkInfo.food.split(' (')[0]}` 
-        : (isAbstinenceDay ? `Meatless Lunch at ${parkInfo.food.split(' (')[0]}` : `Family Lunch at ${parkInfo.parkName}`),
-      description: solemnityLiftsFridayFast
-        ? `Under Canon 1251, Friday fast is lifted today for the Solemnity of ${holyDayName}! Enjoy a joyful family celebratory meal.`
-        : (isAbstinenceDay 
-            ? `Enjoy delicious seafood or plant-based meals at ${parkInfo.food}. Honor your Friday penance joyfully!`
-            : `Hydrate and rest during midday heat. Pray the family blessing before meals.`)
-    });
-
-    events.push({
-      time: "3:30 PM",
-      title: `Midday Break: ${parkInfo.afternoonNook.split(' & ')[0]}`,
-      description: parkInfo.afternoonNook
-    });
-
-    events.push({
-      time: "8:30 PM",
-      title: parkInfo.eveningEvent,
-      description: "Enjoy peaceful nighttime touring when queues drop significantly."
-    });
 
     days.push({
       formattedDate,
@@ -987,6 +1027,8 @@ function buildCalendarItineraryDays({ startDate, duration, adults, kids, totalPa
       isHolyDay,
       holyDayName,
       holyDayGuidance,
+      holyDayScheduleUrl,
+      verifiedHolyDayMass,
       crowd,
       title: `${parkInfo.icon} ${parkInfo.parkName}: ${isHolyDay ? holyDayName : isSunday ? `${church.sundayMassTitle} & Wonder` : 'Family Pilgrimage Adventure'}`,
       theme: isHolyDay ? `Honoring ${holyDayName}` : parkInfo.theme,

@@ -158,7 +158,11 @@ export function renderLiturgicalHub() {
               <!-- Mass at Disney Tip -->
               <div style="border-top: 1px dashed #e2e8f0; padding-top: 12px; margin-top: 10px; font-size: 0.84rem; color: #1e40af;">
                 <strong>⛪ Where to Fulfill Near Disney:</strong><br>
-                ${hd.massAtDisney}
+                ${hd.verifiedSchedule
+                  ? `<strong>${hd.verifiedSchedule.year} Basilica Mass times:</strong> ${hd.verifiedSchedule.times}.
+                    ${hd.verifiedSchedule.eveTimes ? `<br>${hd.verifiedSchedule.eveTimes}` : ""}
+                    <a href="${hd.verifiedSchedule.url}" target="_blank" rel="noopener noreferrer">Basilica schedule ↗</a>`
+                  : hd.massAtDisney}
               </div>
             </div>
           `).join('')}

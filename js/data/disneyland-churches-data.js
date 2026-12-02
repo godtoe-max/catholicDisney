@@ -34,7 +34,7 @@ export const DISNEYLAND_TRADITIONS_LITURGICAL = {
         "Extensive 34-acre pilgrimage campus with outdoor Stations of the Cross"
       ]
     },
-    holyDays: TRADITIONS_LITURGICAL.roman.holyDays.map(hd => ({
+    holyDays: TRADITIONS_LITURGICAL.roman.holyDays.map(({ verifiedSchedule, scheduleVerificationUrl, ...hd }) => ({
       ...hd,
       massAtDisney: `Special Holy Day Masses celebrated at Christ Cathedral (Garden Grove - 8 mins) & St. Boniface (Anaheim - 5 mins).`
     }))
@@ -60,7 +60,7 @@ export const DISNEYLAND_TRADITIONS_LITURGICAL = {
         "Generous confession availability before and during every Mass"
       ]
     },
-    holyDays: (TRADITIONS_LITURGICAL.tlm.holyDays || TRADITIONS_LITURGICAL.roman.holyDays).map(hd => ({
+    holyDays: (TRADITIONS_LITURGICAL.tlm.holyDays || TRADITIONS_LITURGICAL.roman.holyDays).map(({ verifiedSchedule, scheduleVerificationUrl, ...hd }) => ({
       ...hd,
       massAtDisney: `Traditional Latin High & Low Masses celebrated at St. John the Baptist in Costa Mesa (14 mins from Disneyland).`
     }))
@@ -86,7 +86,7 @@ export const DISNEYLAND_TRADITIONS_LITURGICAL = {
         "Communion under both species via liturgical golden spoon (leavened bread & consecrated wine)"
       ]
     },
-    holyDays: (TRADITIONS_LITURGICAL.byzantine.holyDays || TRADITIONS_LITURGICAL.roman.holyDays).map(hd => ({
+    holyDays: (TRADITIONS_LITURGICAL.byzantine.holyDays || TRADITIONS_LITURGICAL.roman.holyDays).map(({ verifiedSchedule, scheduleVerificationUrl, ...hd }) => ({
       ...hd,
       massAtDisney: `Feast Day Divine Liturgy celebrated at Annunciation Byzantine Church (6 mins from Disneyland gates on Ball Rd).`
     }))
@@ -112,7 +112,7 @@ export const DISNEYLAND_TRADITIONS_LITURGICAL = {
         "Welcoming large-family fellowship and hospitality after Mass"
       ]
     },
-    holyDays: (TRADITIONS_LITURGICAL.ordinariate.holyDays || TRADITIONS_LITURGICAL.roman.holyDays).map(hd => ({
+    holyDays: (TRADITIONS_LITURGICAL.ordinariate.holyDays || TRADITIONS_LITURGICAL.roman.holyDays).map(({ verifiedSchedule, scheduleVerificationUrl, ...hd }) => ({
       ...hd,
       massAtDisney: `Solemn Sung Mass celebrated by Blessed John Henry Newman Ordinariate Community at Queen of Life Chapel (Irvine).`
     }))

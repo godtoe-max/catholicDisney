@@ -32,7 +32,14 @@ export const TRADITIONS_LITURGICAL = {
         isObligation: true,
         abrogationRule: "Abrogated (not of obligation) if falling on a Saturday or Monday in the USA.",
         notes: "Celebrates the Divine Maternity of the Theotokos. Octave of the Nativity.",
-        massAtDisney: "Special Masses celebrated at Basilica Mary Queen of the Universe at 8:00 AM, 10:00 AM, 12:00 PM."
+        massAtDisney: "Check the Basilica’s current bulletin for January 1 Mass times.",
+        scheduleVerificationUrl: "https://donate.mqus.org/this-weeks-bulletin",
+        verifiedSchedule: {
+          year: 2027,
+          time: "9:00 AM",
+          times: "9:00 AM and noon (English)",
+          url: "https://massintentions.com/calendars/external/125?date=2027-01-01"
+        }
       },
       {
         feast: "The Ascension of the Lord",
@@ -72,7 +79,14 @@ export const TRADITIONS_LITURGICAL = {
         isObligation: true,
         abrogationRule: "Patronal Feastday of the United States. Obligation remains even if celebrated on adjacent days, per USCCB norm.",
         notes: "Patronal Feast of the USA. If Dec 8 falls on an Advent Sunday, the liturgy transfers to Monday Dec 9.",
-        massAtDisney: "Solemn Masses at Basilica Mary Queen of the Universe."
+        massAtDisney: "Check the Basilica’s current bulletin for December 8 Mass times.",
+        scheduleVerificationUrl: "https://donate.mqus.org/this-weeks-bulletin",
+        verifiedSchedule: {
+          year: 2026,
+          time: "9:00 AM",
+          times: "9:00 AM, noon, and 6:00 PM (English)",
+          url: "https://massintentions.com/calendars/external/125?date=2026-12-01"
+        }
       },
       {
         feast: "The Nativity of the Lord (Christmas)",
@@ -82,7 +96,15 @@ export const TRADITIONS_LITURGICAL = {
         isObligation: true,
         abrogationRule: "Always of strict obligation. Never abrogated regardless of day of week.",
         notes: "Christmas Day. Very high Disney attendance. Plan Mass attendance well in advance.",
-        massAtDisney: "Check the Basilica’s current bulletin for Christmas Eve and Christmas Day Mass times."
+        massAtDisney: "Check the Basilica’s current bulletin for Christmas Eve and Christmas Day Mass times.",
+        scheduleVerificationUrl: "https://donate.mqus.org/this-weeks-bulletin",
+        verifiedSchedule: {
+          year: 2026,
+          time: "8:00 AM",
+          times: "8:00 AM, 10:00 AM, and noon (English); 2:00 PM (Polish, on the Basilica’s Christmas schedule but not on its Mass intentions calendar); 4:00 PM (Portuguese)",
+          url: "https://maryqueenoftheuniverse.org/upcoming-events/christmas-eve-christmas-day/",
+          eveTimes: "Christmas Eve 2026 at the Basilica: 4:00 PM, 6:00 PM, and 10:00 PM (English); 8:00 PM (Spanish). The Mass intentions calendar also lists 9:00 AM at the Basilica and a separate 5:00 PM Disney Mass without a confirmed venue or access details."
+        }
       }
     ],
     abstinenceRules: {
@@ -119,15 +141,16 @@ export const TRADITIONS_LITURGICAL = {
     churchInfo: {
       parishName: "All Souls Historic Chapel / Central Florida Latin Mass",
       shortName: "All Souls Historic Chapel (TLM)",
-      address: "800 S Oak Ave, Sanford, FL 32771 / Regional Central FL Apostolates",
+      address: "800 S Oak Ave, Sanford, FL 32771",
       distance: "Approx. 35–40 min drive from Walt Disney World",
       liturgyType: "Traditional Latin Mass (1962 Missale Romanum)",
       sundayMassTitle: "Traditional Latin Mass (TLM)",
-      sundayTimes: "8:00 AM (Low Mass) & 10:30 AM (Missa Cantata / High Mass)",
-      defaultTime: "8:00 AM Low Mass",
-      confessions: "Available 30 minutes before each Holy Mass",
+      sundayTimes: "2:00 PM at the Historic Chapel (1st & 3rd Sundays: Low Mass; 2nd & 4th: High Mass; 5th: alternating)",
+      defaultTime: "2:00 PM",
+      sundayScheduleUrl: "https://www.asccsanford.org/mass-times",
+      sundayPlanNote: "Low Mass on the first and third Sundays; High Mass on the second and fourth. Check the parish for fifth Sundays and exceptions. The 8:00 AM Mass is at the separate Main Church.",
+      confessions: "Check the parish schedule for listed times or contact the parish for an appointment.",
       transitBufferMin: 55,
-      postMassGateArrival: "10:00 AM",
       specialNotes: "Reverent ad orientem liturgy, Gregorian chant, traditional Latin vestments & altar rail communion",
       altParish: "Queen of Peace Catholic Church (Ocala, FL - Diocesan TLM)"
     },
@@ -231,11 +254,12 @@ export const TRADITIONS_LITURGICAL = {
       distance: "12 miles from Disney (approx. 18–20 min drive)",
       liturgyType: "Divine Liturgy of St. John Chrysostom",
       sundayMassTitle: "Sunday Divine Liturgy",
-      sundayTimes: "10:00 AM (Chanted Divine Liturgy)",
-      defaultTime: "10:00 AM Divine Liturgy",
-      confessions: "9:15 AM before Divine Liturgy or upon request with Father",
+      sundayTimes: "10:30 AM (Divine Liturgy of St. John Chrysostom)",
+      defaultTime: "10:30 AM",
+      sundayScheduleUrl: "https://orlandobyzantine.com/",
+      sundayPlanNote: "For confession, arrive at least 30 minutes early and tell the greeter. Separately scheduled Vespers does not include the Eucharist.",
+      confessions: "Arrive at least 30 minutes before Sunday Divine Liturgy and tell the greeter.",
       transitBufferMin: 50,
-      postMassGateArrival: "12:15 PM",
       specialNotes: "Traditional Byzantine iconostasis, incense, sung congregational chant, anointing on feast days",
       altParish: "St. Mary's Ukrainian Catholic Church (Apopka, FL)"
     },
