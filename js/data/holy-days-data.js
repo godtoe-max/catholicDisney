@@ -103,7 +103,8 @@ export const TRADITIONS_LITURGICAL = {
           time: "8:00 AM",
           times: "8:00 AM, 10:00 AM, and noon (English); 2:00 PM (Polish, on the Basilica’s Christmas schedule but not on its Mass intentions calendar); 4:00 PM (Portuguese)",
           url: "https://maryqueenoftheuniverse.org/upcoming-events/christmas-eve-christmas-day/",
-          eveTimes: "Christmas Eve 2026 at the Basilica: 4:00 PM, 6:00 PM, and 10:00 PM (English); 8:00 PM (Spanish). The Mass intentions calendar also lists 9:00 AM at the Basilica and a separate 5:00 PM Disney Mass without a confirmed venue or access details."
+          eveVigilTimes: "4:00 PM, 6:00 PM, and 10:00 PM (English); 8:00 PM (Spanish)",
+          eveCalendarNote: "The Mass intentions calendar also lists 9:00 AM at the Basilica and a separate 5:00 PM Disney Mass without a confirmed venue or access details."
         }
       }
     ],

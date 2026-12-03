@@ -637,7 +637,7 @@ export function generateCustomItinerary() {
                   <div>
                     <strong style="color: #0f172a; font-size: 0.95rem;">${ev.title}</strong>
                     <div style="color: #475569; font-size: 0.88rem; margin-top: 2px;">${ev.description}
-                      ${ev.scheduleUrl ? `<a href="${ev.scheduleUrl}" target="_blank" rel="noopener noreferrer">Parish schedule ↗</a>` : ''}
+                      ${ev.scheduleUrl ? `<a href="${ev.scheduleUrl}" target="_blank" rel="noopener noreferrer">${ev.scheduleLabel || 'Parish schedule ↗'}</a>` : ''}
                     </div>
                   </div>
                 </li>
@@ -692,6 +692,41 @@ export function generateCustomItinerary() {
   `;
 
   outputContainer.scrollIntoView({ behavior: 'smooth', block: 'start' });
+}
+
+// Disney's published 2026 party dates; do not apply them to other years.
+const mkHoursUrl = "https://disneyworld.disney.go.com/park-calendars/";
+const mkDecemberPartyDays2026 = [1, 3, 4, 6, 8, 10, 11, 13, 15, 17, 18, 20, 22];
+
+function getMagicKingdomScheduleNotice(date, parkId) {
+  if (getActiveResortId() !== 'wdw' || !['mk', 'hopper_mk_epcot'].includes(parkId)) return null;
+  if (date.getFullYear() === 2026 && date.getMonth() === 11 && mkDecemberPartyDays2026.includes(date.getDate())) {
+    return {
+      time: "6:00 PM",
+      title: "Magic Kingdom closes to day guests",
+      description: parkId === 'mk'
+        ? "Regular admission does not include Mickey’s Very Merry Christmas Party or its fireworks. Disney lists the party as sold out."
+        : "Allow time to hop to EPCOT. Regular admission does not include Mickey’s Very Merry Christmas Party or its fireworks.",
+      scheduleUrl: mkHoursUrl,
+      scheduleLabel: "Official Disney park calendar ↗",
+      exportSchedule: true
+    };
+  }
+  if (parkId !== 'mk') return null;
+  return {
+    time: "Check Disney",
+    title: "Optional: Magic Kingdom evening touring",
+    description: "Check closing hours and the nighttime show lineup for this date. Some evenings require a separate ticket.",
+    scheduleUrl: mkHoursUrl,
+    scheduleLabel: "Official Disney park calendar ↗",
+    exportSchedule: true
+  };
+}
+
+function plannerScheduleNotes(day) {
+  return day.events.filter(event => event.exportSchedule)
+    .map(event => `${event.time}: ${event.title}. ${event.description} ${event.scheduleUrl}`)
+    .map(note => ` | ${note}`).join('');
 }
 
 function buildCalendarItineraryDays({ startDate, duration, adults, kids, totalParty, tradition, church, focus, dailyParks = [] }) {
@@ -925,6 +960,12 @@ function buildCalendarItineraryDays({ startDate, duration, adults, kids, totalPa
     const largeFamilyTip = largeFamilyTips[i % largeFamilyTips.length];
 
     const events = [];
+    const mkSchedule = getMagicKingdomScheduleNotice(currentDate, chosenParkId);
+    const christmasVigil = month === 12 && dayOfMonth === 24 && getActiveResortId() === 'wdw' && tradition.id === 'roman'
+      ? tradition.holyDays.find(hd => hd.month === 12 && hd.day === 25)?.verifiedSchedule
+      : null;
+    const verifiedChristmasVigil = christmasVigil?.year === currentDate.getFullYear() && christmasVigil.eveVigilTimes
+      ? christmasVigil : null;
     const flexibleSunday = isSunday && church.sundayScheduleUrl && !holyDayScheduleUrl;
 
     if (holyDayScheduleUrl) {
@@ -1009,10 +1050,24 @@ function buildCalendarItineraryDays({ startDate, duration, adults, kids, totalPa
         description: parkInfo.afternoonNook
       });
 
+      if (chosenParkId !== 'mk' || !mkSchedule) {
+        if (mkSchedule) events.push(mkSchedule);
+        events.push({
+          time: verifiedChristmasVigil ? "Optional" : "8:30 PM",
+          title: parkInfo.eveningEvent,
+          description: verifiedChristmasVigil ? "Plan evening touring around your chosen Mass and check current park hours." : "Enjoy peaceful nighttime touring when queues drop significantly."
+        });
+      }
+    }
+
+    if (mkSchedule && (chosenParkId === 'mk' || flexibleSunday)) events.push(mkSchedule);
+    if (verifiedChristmasVigil) {
       events.push({
-        time: "8:30 PM",
-        title: parkInfo.eveningEvent,
-        description: "Enjoy peaceful nighttime touring when queues drop significantly."
+        time: "Choose a Mass",
+        title: "Optional: Christmas Eve Mass at the Basilica",
+        description: `Basilica of the National Shrine of Mary, Queen of the Universe, 8300 Vineland Ave. ${verifiedChristmasVigil.eveVigilTimes} (Orlando local time). Allow time for travel and parking.`,
+        scheduleUrl: verifiedChristmasVigil.url,
+        exportSchedule: true
       });
     }
 
@@ -1241,7 +1296,7 @@ window.handleTravelAgentSubmit = (e) => {
   const lodging = document.getElementById('ta-lodging')?.value || 'Disney Value Family Suites';
   const notes = document.getElementById('ta-notes')?.value || 'None';
 
-  const dailyParksText = plan && plan.days ? plan.days.map((d, i) => `• Day ${i + 1} (${d.formattedShortDate}): ${d.parkName}`).join('\n') : 'Custom Schedule';
+  const dailyParksText = plan && plan.days ? plan.days.map((d, i) => `• Day ${i + 1} (${d.formattedShortDate}): ${d.parkName}${plannerScheduleNotes(d)}`).join('\n') : 'Custom Schedule';
 
   const summaryText = `Catholic Disney Pilgrimage Inquiry:
 Guest Name: ${name}
@@ -1343,7 +1398,7 @@ Parish: ${plan.churchName} (${plan.churchAddress})
 Estimated Lightning Lane Savings: $${plan.totalTripLLSavings.toLocaleString()}
 
 Daily Schedule:
-${plan.days.map((d, i) => `• Day ${i + 1} (${d.formattedShortDate}): ${d.parkName} - ${d.title}`).join('\n')}
+${plan.days.map((d, i) => `• Day ${i + 1} (${d.formattedShortDate}): ${d.parkName} - ${d.title}${plannerScheduleNotes(d)}`).join('\n')}
 
 Generated on CatholicDisney.com
 `;

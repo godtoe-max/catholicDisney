@@ -160,7 +160,7 @@ export function renderLiturgicalHub() {
                 <strong>⛪ Where to Fulfill Near Disney:</strong><br>
                 ${hd.verifiedSchedule
                   ? `<strong>${hd.verifiedSchedule.year} Basilica Mass times:</strong> ${hd.verifiedSchedule.times}.
-                    ${hd.verifiedSchedule.eveTimes ? `<br>${hd.verifiedSchedule.eveTimes}` : ""}
+                    ${hd.verifiedSchedule.eveVigilTimes ? `<br>Christmas Eve ${hd.verifiedSchedule.year} at the Basilica: ${hd.verifiedSchedule.eveVigilTimes}. ${hd.verifiedSchedule.eveCalendarNote || ""}` : ""}
                     <a href="${hd.verifiedSchedule.url}" target="_blank" rel="noopener noreferrer">Basilica schedule ↗</a>`
                   : hd.massAtDisney}
               </div>

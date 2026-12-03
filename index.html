@@ -948,7 +948,7 @@
         </div>
 
         <!-- Netlify Form -->
-        <form name="contact" method="POST" netlify data-netlify="true" netlify-honeypot="bot-field" id="community-tips-form">
+        <form id='community-tips-form' method='POST' name='contact'>
           <input type="hidden" name="form-name" value="contact">
           <p style="display: none;">
             <label>Don’t fill this out if you're human: <input name="bot-field"></label>
@@ -1149,7 +1149,7 @@
   </footer>
 
   <!-- Hidden static form for Netlify Forms build detection: Travel Agent Inquiries -->
-  <form name="travel-agent-inquiry" netlify netlify-honeypot="bot-field" hidden>
+  <form hidden method='post' name='travel-agent-inquiry'><input type='hidden' name='form-name' value='travel-agent-inquiry' />
     <input type="text" name="name" />
     <input type="email" name="email" />
     <input type="tel" name="phone" />
@@ -1166,7 +1166,7 @@
   </form>
 
   <!-- Application Standalone JS Engine -->
-  <script src="js/bundle.js?v=20261203_orlando_parish_times"></script>
+  <script src="js/bundle.js?v=20261203_magic_kingdom_christmas_eve"></script>
 </body>
 </html>
 
