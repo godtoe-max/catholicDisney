@@ -137,26 +137,26 @@ export const SUNDAY_MASS_PRESETS = [
   },
   {
     id: "corpus-christi-1000",
-    name: "Corpus Christi Catholic Church (Celebration) - 10:00 AM",
+    name: "Corpus Christi Catholic Church (Celebration) - 10:30 AM",
     parish: "Corpus Christi Catholic Church",
-    massTime: "10:00 AM",
-    massHour: 10.0,
+    massTime: "10:30 AM",
+    massHour: 10.5,
     massDurationMin: 60,
     transitBufferMin: 50,
-    gateArrivalHour: 11.83, // ~11:50 AM
-    gateArrivalFormatted: "11:50 AM",
+    gateArrivalHour: 12 + 20 / 60, // 12:20 PM
+    gateArrivalFormatted: "12:20 PM",
     distanceMiles: 6.8
   },
   {
     id: "holy-family-800",
-    name: "Holy Family Catholic Church (Dr. Phillips) - 8:00 AM",
+    name: "Holy Family Catholic Church (Dr. Phillips) - 8:30 AM",
     parish: "Holy Family Catholic Church",
-    massTime: "8:00 AM",
-    massHour: 8.0,
+    massTime: "8:30 AM",
+    massHour: 8.5,
     massDurationMin: 60,
     transitBufferMin: 50,
-    gateArrivalHour: 9.83, // ~9:50 AM
-    gateArrivalFormatted: "9:50 AM",
+    gateArrivalHour: 10 + 20 / 60, // 10:20 AM
+    gateArrivalFormatted: "10:20 AM",
     distanceMiles: 8.5
   },
   {

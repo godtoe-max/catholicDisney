@@ -1120,8 +1120,8 @@ var parishesData = CD.parishesData = global.parishesData = [
     tagline: "Located in the historic Disney-founded town of Celebration",
     address: "1050 Celebration Ave, Celebration, FL 34747",
     distance: "8-12 minutes from Animal Kingdom & Hollywood Studios (approx. 6 miles)",
-    phone: "(407) 833-0300",
-    website: "https://www.celebrationcatholic.org",
+    phone: "(321) 939-1491",
+    website: "https://www.corpuschristi.church/mass-schedule",
     isFlagship: false,
     description: "Nestled in the picturesque town of Celebration (originally master-planned by the Walt Disney Company), Corpus Christi is an active parish with reverent liturgies, beautiful traditional architecture, and a strong family community.",
     liturgyNotes: "Reverent Novus Ordo liturgies in English and Spanish with rich contemporary and traditional sacred music.",
@@ -1131,12 +1131,12 @@ var parishesData = CD.parishesData = global.parishesData = [
       "Children's liturgy at designated morning Masses"
     ],
     massSchedule: {
-      sunday: ["8:00 AM", "9:30 AM", "11:00 AM", "5:00 PM"],
-      saturdayVigil: ["4:30 PM"],
-      weekday: ["9:00 AM (Monday – Saturday)"],
-      holyDays: ["9:00 AM", "7:00 PM"]
+      sunday: ["8:30 AM", "10:30 AM", "12:15 PM", "5:30 PM"],
+      saturdayVigil: ["4:00 PM", "5:30 PM (January–March only)"],
+      weekday: ["9:00 AM (Monday–Friday)"],
+      holyDays: []
     },
-    confessions: "Saturday: 3:30 PM - 4:15 PM or by appointment",
+    confessions: "Saturday in the chapel, ending at 3:30 PM. Check the current parish bulletin for the start time.",
     languages: ["English", "Spanish"],
     uberTip: "Enjoy breakfast at Celebration Lakeside following morning Mass before heading into the parks.",
     lat: 28.3183,
@@ -1183,7 +1183,7 @@ var parishesData = CD.parishesData = global.parishesData = [
     address: "5125 S Apopka Vineland Rd, Orlando, FL 32819",
     distance: "15 minutes from Magic Kingdom & Contemporary / Grand Floridian",
     phone: "(407) 876-2211",
-    website: "https://www.holyfamilyorlando.org",
+    website: "https://holyfamilyorlando.org/mass-times/",
     isFlagship: false,
     description: "A large, vibrant Catholic community located north of Disney World in the Dr. Phillips district. Renowned for rich musical liturgy, perpetual adoration chapel, and active parish life.",
     liturgyNotes: "Active liturgies in English and Spanish with solemn choir.",
@@ -1193,12 +1193,12 @@ var parishesData = CD.parishesData = global.parishesData = [
       "Located near famous Orlando Restaurant Row"
     ],
     massSchedule: {
-      sunday: ["7:00 AM", "8:45 AM", "10:30 AM", "12:15 PM (Spanish)", "5:00 PM"],
-      saturdayVigil: ["4:00 PM", "6:00 PM (Spanish)"],
-      weekday: ["6:45 AM (Mon–Fri)", "8:30 AM (Mon–Sat)"],
-      holyDays: ["6:45 AM", "8:30 AM", "12:15 PM", "7:00 PM"]
+      sunday: ["7:00 AM", "8:30 AM", "10:30 AM", "12:30 PM", "5:00 PM"],
+      saturdayVigil: ["5:00 PM"],
+      weekday: ["6:30 AM (Mon–Fri)", "8:30 AM (Mon–Sat)"],
+      holyDays: []
     },
-    confessions: "Saturday: 9:00 AM - 10:00 AM & 3:00 PM - 3:45 PM",
+    confessions: "Monday–Saturday after 8:30 AM Mass (about 9:15 AM); Saturday at 4:00 PM",
     languages: ["English", "Spanish"],
     uberTip: "Great Sunday Mass option if you want to dine along Sand Lake Road's Restaurant Row afterwards.",
     lat: 28.4842,
@@ -9606,26 +9606,26 @@ var SUNDAY_MASS_PRESETS = CD.SUNDAY_MASS_PRESETS = global.SUNDAY_MASS_PRESETS = 
   },
   {
     id: "corpus-christi-1000",
-    name: "Corpus Christi Catholic Church (Celebration) - 10:00 AM",
+    name: "Corpus Christi Catholic Church (Celebration) - 10:30 AM",
     parish: "Corpus Christi Catholic Church",
-    massTime: "10:00 AM",
-    massHour: 10.0,
+    massTime: "10:30 AM",
+    massHour: 10.5,
     massDurationMin: 60,
     transitBufferMin: 50,
-    gateArrivalHour: 11.83, // ~11:50 AM
-    gateArrivalFormatted: "11:50 AM",
+    gateArrivalHour: 12 + 20 / 60, // 12:20 PM
+    gateArrivalFormatted: "12:20 PM",
     distanceMiles: 6.8
   },
   {
     id: "holy-family-800",
-    name: "Holy Family Catholic Church (Dr. Phillips) - 8:00 AM",
+    name: "Holy Family Catholic Church (Dr. Phillips) - 8:30 AM",
     parish: "Holy Family Catholic Church",
-    massTime: "8:00 AM",
-    massHour: 8.0,
+    massTime: "8:30 AM",
+    massHour: 8.5,
     massDurationMin: 60,
     transitBufferMin: 50,
-    gateArrivalHour: 9.83, // ~9:50 AM
-    gateArrivalFormatted: "9:50 AM",
+    gateArrivalHour: 10 + 20 / 60, // 10:20 AM
+    gateArrivalFormatted: "10:20 AM",
     distanceMiles: 8.5
   },
   {
